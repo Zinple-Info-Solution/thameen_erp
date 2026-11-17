@@ -1,5 +1,14 @@
 frappe.ui.form.on("Sales Invoice", {
 	refresh(frm) {
+		if (frm.doc.is_return) {
+			// ERPNext's own refresh() (runs before this handler) always
+			// resets both of these to "Sales Invoice Return" -- a blank,
+			// unbranded format. Every return created here is a VAT credit
+			// note that goes out to the customer, so it must default to our
+			// branded, ZATCA-QR "Tax Credit Note" format instead.
+			frm.return_print_format = "Tax Credit Note";
+			frm.meta.default_print_format = "Tax Credit Note";
+		}
 		if (!frm.is_new() || frm.doc.items.length) return;
 		frm.add_custom_button(__("Consolidated Monthly Bill"), () => open_consolidation_dialog(frm),
 			__("Get Items From"));

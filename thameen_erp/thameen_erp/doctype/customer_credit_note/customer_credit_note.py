@@ -1,26 +1,24 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import flt
-
-CREDIT_ACCOUNTS = {
-	"Sales Return": "Sales Returns",
-	"Sales Discount": "Sales Discounts",
-}
-
-RETURN_REASONS = {
-	"Sales Return": "Goods returned",
-	"Sales Discount": "Price adjustment agreed with customer",
-}
+from frappe.utils import flt, getdate
 
 
 class CustomerCreditNote(Document):
 	def validate(self):
 		self.validate_invoice()
+		self.validate_credit_note_date()
 		self.fetch_item_details()
 		self.validate_against_remaining()
 		self.calculate_total()
 		self.set_status()
+		self.set_credit_note_number()
+
+	def set_credit_note_number(self):
+		"""We issue this note to the customer -- there is no other party's
+		own reference number to copy, so it always takes this document's
+		own series-generated name, never a hand-typed number."""
+		self.credit_note_number = self.name
 
 	def validate_invoice(self):
 		if not self.sales_invoice:
@@ -36,6 +34,28 @@ class CustomerCreditNote(Document):
 			)
 		if docstatus != 1:
 			frappe.throw(_("Sales Invoice {0} must be submitted.").format(self.sales_invoice))
+
+	def validate_credit_note_date(self):
+		"""The return Sales Invoice this document creates on submit posts on
+		this same date (make_return_invoice, below) -- check it here, against
+		this document's own field, so an invalid date is rejected with a
+		message about this credit note rather than failing deep inside
+		on_submit with a message about a return invoice the user never
+		directly touched."""
+		if not self.sales_invoice:
+			return
+		si_posting_date = frappe.db.get_value("Sales Invoice", self.sales_invoice, "posting_date")
+		if si_posting_date and getdate(self.credit_note_date) < getdate(si_posting_date):
+			frappe.throw(
+				_(
+					"Credit Note Date ({0}) cannot be before the original Sales Invoice {1}'s "
+					"posting date ({2})."
+				).format(
+					frappe.format(self.credit_note_date, {"fieldtype": "Date"}),
+					self.sales_invoice,
+					frappe.format(si_posting_date, {"fieldtype": "Date"}),
+				)
+			)
 
 	def fetch_item_details(self):
 		for row in self.items:
@@ -120,12 +140,12 @@ class CustomerCreditNote(Document):
 		"""Return Sales Invoice for the credited amount -- carrying over its
 		share of the original invoice's Output VAT, since a plain rate/qty
 		return has no tax rows of its own, and posting the credit itself
-		against Sales Returns or Sales Discounts (never back into ordinary
-		Sales income) depending on `credit_note_type`. This is what makes
-		the credit visible in the General Ledger: the Customer Credit Note
-		itself never posts anything on its own, only this return Sales
-		Invoice does -- adjusting Accounts Receivable, Output VAT, and the
-		Sales Return/Discount account in one document."""
+		against whichever income account `credit_note_type` names (never
+		back into ordinary Sales income). This is what makes the credit
+		visible in the General Ledger: the Customer Credit Note itself
+		never posts anything on its own, only this return Sales Invoice
+		does -- adjusting Accounts Receivable, Output VAT, and that
+		dedicated account in one document."""
 		if self.return_invoice:
 			return
 
@@ -134,7 +154,8 @@ class CustomerCreditNote(Document):
 			return
 
 		si = frappe.get_doc("Sales Invoice", self.sales_invoice)
-		account = get_credit_account(self.company, self.credit_note_type)
+		type_doc = frappe.get_doc("Credit Note Type", self.credit_note_type)
+		account = get_credit_account(self.company, type_doc.account_name)
 
 		ret = frappe.new_doc("Sales Invoice")
 		ret.customer = self.customer
@@ -143,12 +164,24 @@ class CustomerCreditNote(Document):
 		ret.return_against = self.sales_invoice
 		ret.update_stock = 0
 		ret.currency = si.currency
+		# Must actually post on the date chosen above, not whatever date
+		# happens to be today -- validate_credit_note_date already rejected
+		# anything before the original invoice's own posting date, so this
+		# is always valid by the time we get here.
+		ret.posting_date = self.credit_note_date
 		# ksa_compliance (ZATCA e-invoicing) requires a reason on every
 		# return/debit invoice -- BR-KSA-17 -- which has no equivalent
 		# requirement on the purchase side.
-		ret.custom_return_reason = RETURN_REASONS.get(self.credit_note_type, self.credit_note_type)
+		ret.custom_return_reason = self.credit_reason or type_doc.default_reason or type_doc.type_name
+		# Same compliance check also requires either this template or a
+		# per-item tax template on every line -- carry over whichever the
+		# original invoice used, since this return's own lines never set
+		# their own item_tax_template unless the source line already did.
+		ret.taxes_and_charges = si.taxes_and_charges
 		ret.conversion_rate = si.conversion_rate
 		ret.remarks = _("Customer Credit Note {0}").format(self.name)
+		ret.custom_customer_credit_note = self.name
+		ret.custom_credit_note_number = self.credit_note_number
 
 		for row in rows_to_credit:
 			source = frappe.db.get_value(
@@ -157,12 +190,21 @@ class CustomerCreditNote(Document):
 				["item_code", "uom", "conversion_factor", "cost_center", "item_tax_template"],
 				as_dict=True,
 			)
+			# Rate must stay the original per-unit rate, never the credited
+			# amount folded into a qty of -1 -- ERPNext's own return
+			# validation (sales_and_purchase_return.validate_returned_items)
+			# throws "Rate cannot be greater than the rate used in {invoice}"
+			# the moment a Sales Invoice return's rate exceeds the original
+			# line's, which a qty-of-1 "rate" almost always does. Qty is
+			# instead the fraction of the line this note actually credits,
+			# so qty x rate still equals the credited amount.
+			qty = -(flt(row.amount) / flt(row.rate)) if flt(row.rate) else -1
 			ret.append(
 				"items",
 				{
 					"item_code": row.item_code,
-					"qty": -1,
-					"rate": flt(row.amount),
+					"qty": qty,
+					"rate": flt(row.rate),
 					"uom": source.uom,
 					"conversion_factor": source.conversion_factor or 1,
 					"income_account": account,
@@ -203,15 +245,11 @@ class CustomerCreditNote(Document):
 		)
 
 
-def get_credit_account(company, credit_note_type):
-	"""The dedicated Sales Returns / Sales Discounts income account for this
-	company, created on first use under the same parent as the ordinary
-	Sales account -- so a return's income impact is always visible apart
-	from real sales, split further by whether goods actually came back."""
-	account_name = CREDIT_ACCOUNTS.get(credit_note_type)
-	if not account_name:
-		frappe.throw(_("Unknown Credit Note Type: {0}").format(credit_note_type))
-
+def get_credit_account(company, account_name):
+	"""The dedicated income account named on this Credit Note Type, for this
+	company -- created on first use under the same parent as the ordinary
+	Sales account, so a return's income impact is always visible apart from
+	real sales, split further by whichever Credit Note Types exist."""
 	abbr = frappe.get_cached_value("Company", company, "abbr")
 	full_name = f"{account_name} - {abbr}"
 	if frappe.db.exists("Account", full_name):

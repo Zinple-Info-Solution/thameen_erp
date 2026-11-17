@@ -1579,13 +1579,14 @@ def set_trip_status(trip, status, remainder_plan=None):
 
 	`remainder_plan` (only meaningful on the "Delivered" step): {Delivery
 	Trip Item row name: "Keep in Vehicle" | "Unload to Main Warehouse"},
-	the dispatcher's choice from the dialog shown before this call --
-	per item on a customer trip short of its own Planned Qty, or the same
-	single choice applied to every row on an inbound trip's full received
-	quantity (see `confirm_remainder` / `confirm_inbound_unload` in
-	delivery_trip.js). Written onto the rows before `create_delivery_notes`
-	/ `unload_to_warehouse` act on them, so what they read is always the
-	dispatcher's actual choice, not a stale value from before delivery.
+	the dispatcher's choice from the dialog shown before this call -- the
+	same single choice applied to every row on an inbound trip's full
+	received quantity (see `confirm_inbound_unload` in delivery_trip.js).
+	A customer trip short of its own Planned Qty is never asked -- it
+	always keeps every row's default, "Keep in Vehicle". Written onto the
+	rows before `create_delivery_notes` / `unload_to_warehouse` act on
+	them, so what they read is always the dispatcher's actual choice, not
+	a stale value from before delivery.
 	"""
 	doc = frappe.get_doc("Delivery Trip", trip)
 	frappe.has_permission("Delivery Trip", "write", doc=doc, throw=True)

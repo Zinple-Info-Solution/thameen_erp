@@ -1,8 +1,9 @@
-"""Every Credit Note issued to a customer (the return Sales Invoice a
-Customer Credit Note auto-creates on submit), with its VAT breakdown --
-built for quarterly VAT return preparation, so it only needs the tax
-figures, not the full rebate reconciliation the Rebate Ledger already
-covers."""
+"""Every Credit Note issued to a customer -- any submitted Sales Invoice
+return, whether it was auto-created by a Customer Credit Note or raised
+directly from the original Sales Invoice's own "Create > Return" button --
+with its VAT breakdown. Built for quarterly VAT return preparation, so it
+only needs the tax figures, not the full rebate reconciliation the Rebate
+Ledger already covers."""
 
 import frappe
 from frappe import _
@@ -16,7 +17,7 @@ def execute(filters=None):
 
 
 def get_data(filters):
-	conditions = ["ccn.docstatus = 1", "ccn.return_invoice is not null", "ccn.return_invoice != ''"]
+	conditions = ["si.is_return = 1", "si.docstatus = 1"]
 	values = {}
 	if filters.get("company"):
 		conditions.append("si.company = %(company)s")
@@ -40,13 +41,14 @@ def get_data(filters):
 		    si.return_against as original_sales_invoice,
 		    si.docstatus as si_docstatus,
 		    ccn.name as customer_credit_note,
-		    ccn.credit_note_number,
+		    coalesce(ccn.credit_note_number, si.custom_credit_note_number, si.name) as credit_note_number,
 		    ccn.credit_note_type,
+		    si.custom_return_reason as return_reason,
 		    abs(si.net_total) as taxable_amount,
 		    abs(si.total_taxes_and_charges) as vat_amount,
 		    abs(si.grand_total) as total_amount
-		from `tabCustomer Credit Note` ccn
-		inner join `tabSales Invoice` si on si.name = ccn.return_invoice
+		from `tabSales Invoice` si
+		left join `tabCustomer Credit Note` ccn on ccn.return_invoice = si.name
 		where {" and ".join(conditions)}
 		order by si.posting_date desc, si.name desc
 		""",
@@ -67,7 +69,8 @@ def get_columns():
 		{"label": _("Original Sales Invoice"), "fieldname": "original_sales_invoice", "fieldtype": "Link", "options": "Sales Invoice", "width": 160},
 		{"label": _("Customer Credit Note"), "fieldname": "customer_credit_note", "fieldtype": "Link", "options": "Customer Credit Note", "width": 160},
 		{"label": _("Credit Note No."), "fieldname": "credit_note_number", "fieldtype": "Data", "width": 130},
-		{"label": _("Credit Note Type"), "fieldname": "credit_note_type", "fieldtype": "Data", "width": 130},
+		{"label": _("Credit Note Type"), "fieldname": "credit_note_type", "fieldtype": "Link", "options": "Credit Note Type", "width": 130},
+		{"label": _("Return Reason"), "fieldname": "return_reason", "fieldtype": "Small Text", "width": 160},
 		{"label": _("Taxable Amount"), "fieldname": "taxable_amount", "fieldtype": "Currency", "width": 130},
 		{"label": _("VAT Amount"), "fieldname": "vat_amount", "fieldtype": "Currency", "width": 120},
 		{"label": _("Total Amount"), "fieldname": "total_amount", "fieldtype": "Currency", "width": 130},

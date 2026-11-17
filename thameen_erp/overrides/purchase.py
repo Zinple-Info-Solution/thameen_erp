@@ -50,6 +50,29 @@ from frappe import _
 from frappe.utils import flt
 
 
+def _drop_messages_titled(title):
+	"""Remove every queued msgprint with this exact title -- used right after
+	silently overriding something core just msgprinted about, so the popup
+	never shows an intermediate value nothing ended up posting to."""
+	frappe.local.message_log = [m for m in frappe.local.message_log if m.get("title") != title]
+
+
+def _dedupe_messages():
+	"""Collapse exact repeats in the queued msgprint list, keeping first
+	occurrence order -- inserting and submitting a new document in one
+	action runs validate() twice in the same request, and core's own
+	msgprint calls have no deduplication of their own."""
+	seen = set()
+	deduped = []
+	for m in frappe.local.message_log:
+		key = (m.get("title"), m.get("message"))
+		if key in seen:
+			continue
+		seen.add(key)
+		deduped.append(m)
+	frappe.local.message_log = deduped
+
+
 def _compute_rebate_from_agreed_price(doc):
 	"""Expected Net Price is what the buyer and supplier actually agreed to
 	(entered by hand) — everything else about the rebate is derived from it
@@ -157,6 +180,36 @@ def validate_purchase_invoice(doc, method=None):
 			row.custom_credit_note_status = "Not Applicable"
 			row.custom_credit_note_received = 0
 			row.custom_credit_note_outstanding = 0
+
+		# For a stock item on a non-stock-updating Purchase Invoice, core
+		# ERPNext's own validate() (set_expense_account, runs just before
+		# this hook) unconditionally forces expense_account back to Stock
+		# Received But Not Billed -- it never looks at Credit Account, so
+		# it silently undoes whatever Supplier Credit Note picked. A rebate
+		# debit note is a price correction, not a goods movement, so that
+		# core rule must be overridden back to Credit Account every time.
+		if doc.get("custom_supplier_credit_note"):
+			credit_account = frappe.db.get_value(
+				"Supplier Credit Note", doc.custom_supplier_credit_note, "credit_account"
+			)
+			if credit_account:
+				for row in doc.items:
+					row.expense_account = credit_account
+
+				# Core's own validate() (just above) already queued an
+				# "Expense Head Changed" message for every row it defaulted to
+				# Stock Received But Not Billed -- true in the moment, but
+				# stale the instant the override above runs. Drop it so the
+				# popup doesn't describe an account that was never actually
+				# posted to.
+				_drop_messages_titled(_("Expense Head Changed"))
+
+			# A brand-new debit note that's inserted and submitted in one
+			# action runs validate() twice within that single request, so
+			# whatever core queued above (or docstatus-change messages
+			# elsewhere in the same controller) shows up twice. Collapse
+			# exact repeats so the popup shows each message once.
+			_dedupe_messages()
 	else:
 		_compute_rebate_from_agreed_price(doc)
 		_sync_credit_note_outstanding(doc)

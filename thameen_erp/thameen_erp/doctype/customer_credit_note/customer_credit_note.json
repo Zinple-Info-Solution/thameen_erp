@@ -13,6 +13,7 @@
   "credit_note_number",
   "credit_note_date",
   "credit_note_type",
+  "credit_reason",
   "status",
   "sec_items",
   "get_items",
@@ -76,7 +77,9 @@
    "fieldname": "credit_note_number",
    "fieldtype": "Data",
    "label": "Customer Credit Note No.",
-   "reqd": 1
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "Generated automatically from this document's own CCN series -- not entered by hand."
   },
   {
    "fieldname": "credit_note_date",
@@ -87,13 +90,19 @@
   },
   {
    "fieldname": "credit_note_type",
-   "fieldtype": "Select",
+   "fieldtype": "Link",
    "label": "Credit Note Type",
-   "options": "Sales Return\nSales Discount",
+   "options": "Credit Note Type",
    "reqd": 1,
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "description": "Sales Return: goods physically came back. Sales Discount: a price adjustment with nothing returned. Decides which account the credit posts against."
+   "description": "Decides which account the credit posts against and the default reason stamped on the return invoice. Add your own types from here -- \"+ Create a New Credit Note Type\"."
+  },
+  {
+   "fieldname": "credit_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason for Credit",
+   "description": "Printed on the credit note and stamped onto the return invoice's Return Reason. Leave blank to use the Credit Note Type's own default reason."
   },
   {
    "fieldname": "status",
@@ -179,7 +188,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-11-05 10:00:00.000000",
+ "modified": "2026-11-14 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Thameen ERP",
  "name": "Customer Credit Note",
@@ -266,5 +275,6 @@
  "states": [],
  "autoname": "naming_series:",
  "is_submittable": 1,
- "title_field": "customer_name"
+ "title_field": "customer_name",
+ "default_print_format": "Customer Credit Note"
 }

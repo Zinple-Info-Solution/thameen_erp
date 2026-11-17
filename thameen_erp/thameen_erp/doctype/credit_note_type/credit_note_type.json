@@ -1,0 +1,110 @@
+{
+ "actions": [],
+ "autoname": "field:type_name",
+ "creation": "2026-11-11 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "type_name",
+  "account_name",
+  "default_reason"
+ ],
+ "fields": [
+  {
+   "fieldname": "type_name",
+   "fieldtype": "Data",
+   "label": "Type Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "account_name",
+   "fieldtype": "Data",
+   "label": "Income Account Name",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "The dedicated income account this credit posts against, e.g. \"Sales Returns\" -- created automatically per company (as \"{Account Name} - {Company Abbr}\") the first time this type is used, under the same parent as the ordinary Sales account."
+  },
+  {
+   "fieldname": "default_reason",
+   "fieldtype": "Small Text",
+   "label": "Default Return Reason",
+   "description": "Stamped onto the auto-created return invoice's Return/Debit Reason -- required by ZATCA e-invoicing on every return."
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-11 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Thameen ERP",
+ "name": "Credit Note Type",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Credit Note Officer",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 0,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Finance Approver",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "quick_entry": 1,
+ "sort_field": "type_name",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "type_name"
+}

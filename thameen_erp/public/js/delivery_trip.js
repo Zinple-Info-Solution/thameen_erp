@@ -35,10 +35,6 @@ const PICKUP_NEXT_STATUS = {
 	"Trip Reached and Loaded": "Trip Reached",
 };
 
-// Matches QTY_TOLERANCE in overrides/delivery_trip.py — the same rounding
-// slack the server uses to decide whether a row is genuinely short.
-const PK_TOL = 0.001;
-
 frappe.ui.form.on("Delivery Trip", {
 	setup(frm) {
 		// "Decide After Loading" is a placeholder the system sets for itself
@@ -550,18 +546,12 @@ function add_status_buttons(frm) {
 				return;
 			}
 
-			// A customer trip with any row short of its own Planned Qty: ask
-			// what happens to that gap, per item, before actually marking
-			// Delivered. A trip with no shortfall at all never sees this —
-			// the default, Keep in Vehicle, is exactly what already happened
-			// silently before this choice existed.
-			const leftover_rows = (frm.doc.custom_trip_items || []).filter(
-				(r) => flt(r.qty) - flt(r.delivered_qty) > PK_TOL
-			);
-			if (leftover_rows.length) {
-				confirm_remainder(leftover_rows, advance);
-				return;
-			}
+			// A customer trip short of its own Planned Qty no longer asks
+			// what to do with the gap — it always keeps the default, Keep
+			// in Vehicle (nothing moves), the same as before this dialog
+			// existed and the same as any row the dialog was never shown
+			// for. See unload_remainder_to_warehouse in delivery_trip.py:
+			// a row left on that default raises nothing there either.
 		}
 
 		if (STAGE_HINT[next]) {
@@ -570,60 +560,6 @@ function add_status_buttons(frm) {
 			advance();
 		}
 	});
-}
-
-// A customer trip's leftover: rows where Delivered Qty came in short of
-// Planned Qty. Per item, "Keep in Vehicle" (nothing moves — today's own
-// silent default) or "Unload to Main Warehouse" (a Material Transfer back
-// to this trip's own loading warehouse, raised server-side right after
-// Delivered is confirmed — see unload_remainder_to_warehouse). Bagged
-// cement is typically unloaded back to the warehouse; bulk cement
-// typically stays loaded for the next job — but it is the dispatcher's
-// own call per item, not something the system decides from the item.
-function confirm_remainder(leftover_rows, advance) {
-	const rows_html = leftover_rows
-		.map((r) => {
-			const gap = flt(r.qty) - flt(r.delivered_qty);
-			const choice = r.custom_remainder_action || "Keep in Vehicle";
-			return `<tr>
-				<td>${frappe.utils.escape_html(r.item_name || r.item_code)}</td>
-				<td class="text-right">${format_number(gap)} ${frappe.utils.escape_html(r.uom || "")}</td>
-				<td>
-					<select class="form-control input-xs remainder-choice" data-row="${r.name}">
-						<option value="Keep in Vehicle" ${choice === "Keep in Vehicle" ? "selected" : ""}>${__("Keep in Vehicle")}</option>
-						<option value="Unload to Main Warehouse" ${choice === "Unload to Main Warehouse" ? "selected" : ""}>${__("Unload to Main Warehouse")}</option>
-					</select>
-				</td>
-			</tr>`;
-		})
-		.join("");
-
-	const dialog = new frappe.ui.Dialog({
-		title: __("Undelivered Remainder"),
-		fields: [
-			{
-				fieldtype: "HTML",
-				options:
-					`<p>${__(
-						"These rows are short of their Planned Qty. Choose what happens to the gap on each — bagged cement is typically unloaded back to the warehouse, bulk cement typically stays on the truck."
-					)}</p>` +
-					`<table class="table table-bordered small">
-						<thead><tr><th>${__("Item")}</th><th class="text-right">${__("Remaining Qty")}</th><th>${__("Action")}</th></tr></thead>
-						<tbody>${rows_html}</tbody>
-					</table>`,
-			},
-		],
-		primary_action_label: __("Mark Delivered"),
-		primary_action() {
-			const plan = {};
-			dialog.$wrapper.find(".remainder-choice").each(function () {
-				plan[$(this).data("row")] = $(this).val();
-			});
-			dialog.hide();
-			advance(plan);
-		},
-	});
-	dialog.show();
 }
 
 // An inbound (Supplier → Own Warehouse) trip's full received quantity —

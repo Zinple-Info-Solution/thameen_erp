@@ -26,18 +26,31 @@ doctype_js = {
 	"Journal Entry": "public/js/fleet_expense.js",
 	"Expense Claim": "public/js/fleet_expense.js",
 	"Driver": "public/js/driver.js",
+	"Customer Credit Note": "public/js/customer_credit_note.js",
 }
 
-# QR code for the "Debit Note" print format on Purchase Invoice.
+# QR codes for the "Debit Note" (Purchase Invoice) and "Tax Credit Note"
+# (Sales Invoice) print formats.
 jinja = {
 	"methods": [
 		"thameen_erp.utils.print_qr.get_debit_note_qr",
+		"thameen_erp.utils.print_qr.get_customer_credit_note_qr",
+		"thameen_erp.utils.print_qr.get_credit_note_zatca_qr",
+		"thameen_erp.utils.print_qr.get_customer_credit_note_print_qr",
 	]
 }
 
 doctype_list_js = {
 	"Delivery Trip": "public/js/delivery_trip_list.js",
+	"Sales Invoice": "public/js/sales_invoice_list.js",
 }
+
+# Loaded on every Desk page (there is no per-report hook for a standard,
+# unmodified ERPNext report) -- scopes itself to the Stock Balance report's
+# own Valuation Rate column internally, see the file itself.
+app_include_js = [
+	"/assets/thameen_erp/js/stock_balance_report.js",
+]
 
 # ---------------------------------------------------------------------------
 # Controller overrides
@@ -243,10 +256,22 @@ fixtures = [
 				[
 					"Purchase Invoice-custom_supplier_credit_note",
 					"Purchase Invoice-custom_credit_note_number",
+					"Sales Invoice-custom_customer_credit_note",
+					"Sales Invoice-custom_credit_note_number",
 				],
 			]
 		],
 	},
+
+	# Print Formats
+	{
+		"dt": "Print Format",
+		"filters": [["name", "in", ["Debit Note", "Tax Credit Note", "Customer Credit Note"]]],
+	},
+
+	# Credit Note Types -- a user-extensible master; these two ship as the
+	# defaults, matching what used to be the hardcoded Select options.
+	{"dt": "Credit Note Type"},
 ]
 
 
