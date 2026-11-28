@@ -1,0 +1,19 @@
+/* Widens nextora_theme's icon-rail sidebar (Theme Settings > Show Icon
+   Label) so a full Arabic module name fits next to its icon instead of
+   being ellipsis-truncated at the theme's default 80px rail width. Scoped
+   to the ".menu-icons-with-label" state the theme itself already toggles,
+   so it has no effect if that setting is ever turned off. Both "left" and
+   "right" are set because the theme's RTL build repositions the rail with
+   "right" while the LTR build uses "left". */
+.side-menu .side-menu-icons.menu-icons-with-label {
+	width: 150px !important;
+}
+.side-menu .side-menu-icons.menu-icons-with-label ~ .side-menu-items {
+	left: 150px !important;
+	right: 150px !important;
+}
+.side-menu .side-menu-icons.menu-icons-with-label > ul > li > a > span {
+	max-width: 118px;
+	white-space: normal;
+	line-height: 1.2;
+}

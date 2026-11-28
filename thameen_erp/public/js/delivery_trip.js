@@ -681,7 +681,7 @@ function show_progress(frm) {
 	if (idx < 0) return;
 	frm.dashboard.add_progress(__("Trip Progress"), [
 		{
-			title: frm.doc.status,
+			title: __(frm.doc.status),
 			width: ((idx + 1) / STAGES.length) * 100 + "%",
 			progress_class:
 				frm.doc.status === "Completed" ? "progress-bar-success" : "progress-bar-info",

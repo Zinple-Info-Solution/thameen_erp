@@ -8,7 +8,7 @@ frappe.query_reports["Vehicle Profitability"] = {
 		  default: frappe.datetime.get_today(), reqd: 1 },
 		{ fieldname: "vehicle", label: __("Vehicle"), fieldtype: "Link", options: "Vehicle" },
 		{ fieldname: "vehicle_type", label: __("Vehicle Type"), fieldtype: "Select",
-		  options: "\nBulk Cement Tanker\nFlatbed Trailer\nTipper\nTrailer Head\nPickup\nForklift\nOther" },
+		  options: "\nBulk Cement Tanker\nFlatbed Trailer\nTipper\nTrailer Head\nPickup\nForklift\nOther\nشاحنات\nسيارة\nسيدان\nبيك اب غمارة" },
 	],
 	formatter(value, row, column, data, default_formatter) {
 		value = default_formatter(value, row, column, data);

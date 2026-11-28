@@ -36,6 +36,8 @@ def execute(filters=None):
 	filters = frappe._dict(filters or {})
 	if filters.get("view") == "Credit Note Wise":
 		return _execute_credit_note_wise(filters)
+	if filters.get("view") == "Invoice Wise":
+		return _execute_invoice_wise(filters)
 
 	rows = _credit_note_tracked_rows(filters) + _flat_rebate_rows(filters)
 
@@ -84,6 +86,63 @@ def execute(filters=None):
 	data.sort(key=lambda r: r["outstanding"], reverse=True)
 
 	return get_columns(), data, None, get_chart(data)
+
+
+def _execute_invoice_wise(filters):
+	"""One row per Purchase Invoice behind a supplier's rebate total --
+	drill-down target for the Supplier Wise view's totals, so Accounts can
+	see exactly which invoice(s) generated the rebate and which Credit
+	Note(s) settle it, instead of just the rolled-up supplier figure."""
+	rows = _credit_note_tracked_rows(filters) + _flat_rebate_rows(filters)
+
+	credit_notes_by_pi_item = _credit_notes_for([r.pi_item for r in rows if r.get("pi_item")])
+
+	by_invoice = {}
+	for row in rows:
+		bucket = by_invoice.setdefault(
+			row.pi,
+			{
+				"supplier": row.supplier, "purchase_invoice": row.pi, "posting_date": row.posting_date,
+				"rebate_due": 0, "received": 0, "credit_notes": set(),
+			},
+		)
+		bucket["rebate_due"] += flt(row.expected)
+		bucket["received"] += flt(row.received)
+		if row.get("pi_item"):
+			bucket["credit_notes"].update(credit_notes_by_pi_item.get(row.pi_item, []))
+
+	data = []
+	for bucket in by_invoice.values():
+		outstanding = max(bucket["rebate_due"] - bucket["received"], 0)
+		if filters.get("only_outstanding") and outstanding <= 0:
+			continue
+		data.append(
+			{
+				"supplier": bucket["supplier"],
+				"purchase_invoice": bucket["purchase_invoice"],
+				"posting_date": bucket["posting_date"],
+				"rebate_due": bucket["rebate_due"],
+				"received": bucket["received"],
+				"outstanding": outstanding,
+				"credit_notes": ", ".join(sorted(bucket["credit_notes"])),
+			}
+		)
+
+	data.sort(key=lambda r: (r["supplier"], r["posting_date"] or nowdate()))
+
+	return get_invoice_wise_columns(), data, None, None
+
+
+def get_invoice_wise_columns():
+	return [
+		{"label": _("Supplier"), "fieldname": "supplier", "fieldtype": "Link", "options": "Supplier", "width": 180},
+		{"label": _("Purchase Invoice"), "fieldname": "purchase_invoice", "fieldtype": "Link", "options": "Purchase Invoice", "width": 150},
+		{"label": _("Date"), "fieldname": "posting_date", "fieldtype": "Date", "width": 100},
+		{"label": _("Rebate Amount"), "fieldname": "rebate_due", "fieldtype": "Currency", "width": 130},
+		{"label": _("Received"), "fieldname": "received", "fieldtype": "Currency", "width": 120},
+		{"label": _("Outstanding"), "fieldname": "outstanding", "fieldtype": "Currency", "width": 120},
+		{"label": _("Credit Notes"), "fieldname": "credit_notes", "fieldtype": "Data", "width": 220},
+	]
 
 
 def _execute_credit_note_wise(filters):
@@ -171,6 +230,7 @@ def _credit_note_tracked_rows(filters):
 	return frappe.db.sql(
 		f"""
 		select pi.supplier,
+		       pi.name as pi,
 		       pii.name as pi_item,
 		       pii.custom_expected_discount_amount as expected,
 		       pii.custom_credit_note_received as received,
@@ -231,6 +291,7 @@ def _flat_rebate_rows(filters):
 	return frappe.db.sql(
 		f"""
 		select pi.supplier,
+		       pi.name as pi,
 		       pii.name as pi_item,
 		       pii.custom_rebate_amount as expected,
 		       pii.custom_flat_rebate_received as received,

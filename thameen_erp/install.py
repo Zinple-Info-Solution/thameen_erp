@@ -67,14 +67,14 @@ DELIVERY_TRIP_FIELD_ORDER = [
 	"custom_target_warehouse",
 	"section_break_3", "vehicle", "custom_vehicle_warehouse",
 	"driver", "driver_name", "driver_email", "driver_address",
-	"column_break_4", "departure_time", "custom_external_transporter", "employee",
+	"column_break_4", "departure_time", "custom_trip_type", "custom_external_transporter", "employee",
 	"custom_items_section", "custom_trip_items",
 	"custom_pod_section", "custom_pod_documents", "custom_pod_received",
 	"section_break_15", "status", "cb_more_info", "amended_from",
 	# Hidden fields below — order is irrelevant to what renders, kept
 	# grouped by topic purely so the list itself stays readable.
 	"custom_loading_warehouse", "custom_item", "custom_planned_qty", "custom_delivered_qty",
-	"custom_trip_type", "custom_supply_source", "custom_destination_type", "custom_trip_source",
+	"custom_supply_source", "custom_destination_type", "custom_trip_source",
 	"custom_supplier_warehouse", "custom_customer_warehouse",
 	"custom_trip_start", "custom_trip_end", "custom_trip_duration_hours",
 	"custom_starting_odometer", "custom_ending_odometer",
@@ -204,7 +204,8 @@ def get_custom_fields() -> dict:
 				"fieldname": "custom_vehicle_type",
 				"label": "Vehicle Type",
 				"fieldtype": "Select",
-				"options": "\nBulk Cement Tanker\nFlatbed Trailer\nTipper\nTrailer Head\nPickup\nForklift\nOther",
+				"options": "\nBulk Cement Tanker\nFlatbed Trailer\nTipper\nTrailer Head\nPickup\nForklift\nOther\nشاحنات\nسيارة\nسيدان\nبيك اب غمارة",
+				"allow_in_quick_entry": 1,
 				"insert_after": "custom_company",
 			},
 			{
@@ -1599,12 +1600,19 @@ def _apply_property_setters():
 		# Delivery Trip form slimming. Trip Route already sets Supply Source
 		# and Destination together, so the pair stays on the doctype (every
 		# validation rule still reads them) but off the form — a dispatcher
-		# has one thing to pick, not three. Loading Warehouse, Transport
-		# Type and Customer Warehouse are filled automatically the same way.
-		# Odometer readings and Cost Center are still recorded, just not on
-		# this form. Nothing here is deleted — clearing the Property Setter
-		# (or unticking Hidden in Customize Form) brings any field straight
-		# back, with whatever value it already holds intact.
+		# has one thing to pick, not three. Customer Warehouse is filled
+		# automatically the same way. Odometer readings and Cost Center are
+		# still recorded, just not on this form. Nothing here is deleted —
+		# clearing the Property Setter (or unticking Hidden in Customize
+		# Form) brings any field straight back, with whatever value it
+		# already holds intact.
+		#
+		# Transport Type used to be on this hidden list too, set to "Company
+		# Vehicle" only by the code that auto-creates trips, with no way for
+		# a dispatcher to ever pick "External Transport" by hand — so the
+		# External Transporter field it reveals was unreachable. It is shown
+		# again so a trip actually carried by a third-party carrier can be
+		# marked as one.
 		#
 		# Calculate Estimated Arrival Times and Optimize Route are standard
 		# ERPNext buttons that call the Google Maps Distance Matrix API —
@@ -1612,12 +1620,12 @@ def _apply_property_setters():
 		# Total Estimated Distance is the number those same Maps calls fill
 		# in — with the buttons gone, nothing on this site ever sets it.
 		# ------------------------------------------------------------------
+		("Delivery Trip", "custom_trip_type", "hidden", "0", "Check"),
 		*[
 			("Delivery Trip", fieldname, "hidden", "1", "Check")
 			for fieldname in (
 				"custom_follow_on_trip",
 				"custom_loading_warehouse",
-				"custom_trip_type",
 				"custom_supply_source",
 				"custom_destination_type",
 				"custom_customer_warehouse",

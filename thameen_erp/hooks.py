@@ -52,6 +52,13 @@ app_include_js = [
 	"/assets/thameen_erp/js/stock_balance_report.js",
 ]
 
+# Widens nextora_theme's icon-rail sidebar when its own "Show Icon Label"
+# setting is on, so an Arabic module name isn't ellipsis-truncated -- see
+# the file itself.
+app_include_css = [
+	"/assets/thameen_erp/css/side_menu.css",
+]
+
 # ---------------------------------------------------------------------------
 # Controller overrides
 # ---------------------------------------------------------------------------
@@ -258,6 +265,7 @@ fixtures = [
 					"Purchase Invoice-custom_credit_note_number",
 					"Sales Invoice-custom_customer_credit_note",
 					"Sales Invoice-custom_credit_note_number",
+					"Sales Invoice-custom_return_reason",
 				],
 			]
 		],
@@ -272,6 +280,29 @@ fixtures = [
 	# Credit Note Types -- a user-extensible master; these two ship as the
 	# defaults, matching what used to be the hardcoded Select options.
 	{"dt": "Credit Note Type"},
+
+	# Hide per-line discount amounts from Purchase Order, Purchase Invoice,
+	# Sales Order, and Delivery Note printouts -- these are tracked internally
+	# via reports (Rebate Report, Rebate Ledger, Supplier Credit Note Variance)
+	# and should not be customer/supplier-facing.
+	{
+		"dt": "Property Setter",
+		"filters": [
+			["doc_type", "in", ["Sales Order Item", "Purchase Order Item", "Purchase Invoice Item", "Delivery Note Item"]],
+			["field_name", "in", ["discount_amount", "distributed_discount_amount"]],
+			["property", "=", "print_hide"],
+		],
+	},
+
+	# Add the 91 / 95 octane petrol grades to Vehicle's Fuel Type options.
+	{
+		"dt": "Property Setter",
+		"filters": [
+			["doc_type", "=", "Vehicle"],
+			["field_name", "=", "fuel_type"],
+			["property", "=", "options"],
+		],
+	},
 ]
 
 
