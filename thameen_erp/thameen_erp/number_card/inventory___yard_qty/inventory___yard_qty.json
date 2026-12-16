@@ -1,4 +1,6 @@
 {
+ "background_color": "#DFF7F6",
+ "color": "#0F6E6A",
  "creation": "2026-12-16 10:49:47.194858",
  "docstatus": 0,
  "doctype": "Number Card",
@@ -10,7 +12,7 @@
  "is_standard": 1,
  "label": "Inventory - Yard Qty",
  "method": "thameen_erp.thameen_erp.dashboard_cards.card_yard_qty",
- "modified": "2026-12-16 15:37:33.116561",
+ "modified": "2026-12-16 17:40:58.647221",
  "modified_by": "Administrator",
  "module": "Thameen ERP",
  "name": "Inventory - Yard Qty",

@@ -1,4 +1,6 @@
 {
+ "background_color": "#DFF4FC",
+ "color": "#0A6E8C",
  "creation": "2026-12-16 10:49:47.202935",
  "docstatus": 0,
  "doctype": "Number Card",
@@ -9,7 +11,7 @@
  "is_public": 1,
  "is_standard": 1,
  "label": "Active Vehicles",
- "modified": "2026-12-16 15:37:33.151987",
+ "modified": "2026-12-16 17:40:58.511065",
  "modified_by": "Administrator",
  "module": "Thameen ERP",
  "name": "Active Vehicles",

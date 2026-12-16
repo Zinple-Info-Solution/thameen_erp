@@ -1,5 +1,7 @@
 {
  "aggregate_function_based_on": "base_grand_total",
+ "background_color": "#E1F7E6",
+ "color": "#1B6B3A",
  "creation": "2026-12-16 10:49:47.149381",
  "currency": "INR",
  "docstatus": 0,
@@ -11,7 +13,7 @@
  "is_public": 1,
  "is_standard": 1,
  "label": "Purchase (Period)",
- "modified": "2026-12-16 15:37:33.136681",
+ "modified": "2026-12-16 17:40:58.587499",
  "modified_by": "Administrator",
  "module": "Thameen ERP",
  "name": "Purchase (Period)",

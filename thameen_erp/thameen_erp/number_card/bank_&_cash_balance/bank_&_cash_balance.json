@@ -1,4 +1,6 @@
 {
+ "background_color": "#E3F6E8",
+ "color": "#1E5631",
  "creation": "2026-12-16 10:49:47.240172",
  "currency": "INR",
  "docstatus": 0,
@@ -11,7 +13,7 @@
  "is_standard": 1,
  "label": "Bank & Cash Balance",
  "method": "thameen_erp.thameen_erp.dashboard_cards.card_bank_cash",
- "modified": "2026-12-16 15:37:33.024760",
+ "modified": "2026-12-16 17:40:58.659513",
  "modified_by": "Administrator",
  "module": "Thameen ERP",
  "name": "Bank & Cash Balance",

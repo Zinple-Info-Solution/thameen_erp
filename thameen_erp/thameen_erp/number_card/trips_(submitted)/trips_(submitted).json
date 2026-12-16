@@ -1,4 +1,6 @@
 {
+ "background_color": "#FFEADB",
+ "color": "#9A4B12",
  "creation": "2026-12-16 10:49:47.207359",
  "docstatus": 0,
  "doctype": "Number Card",
@@ -9,7 +11,7 @@
  "is_public": 1,
  "is_standard": 1,
  "label": "Trips (Submitted)",
- "modified": "2026-12-16 15:37:33.160040",
+ "modified": "2026-12-16 17:40:58.472557",
  "modified_by": "Administrator",
  "module": "Thameen ERP",
  "name": "Trips (Submitted)",

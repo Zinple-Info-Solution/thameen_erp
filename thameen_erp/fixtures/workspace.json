@@ -1201,7 +1201,7 @@
     "parenttype": "Workspace"
    }
   ],
-  "content": "[{\"id\": \"ed-hdr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Executive Dashboard</b></span>\", \"col\": 12}}, {\"id\": \"4ecd257788\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"b8111d073b\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Register\", \"col\": 3}}, {\"id\": \"f4d3d76bed\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Register\", \"col\": 3}}, {\"id\": \"3d9a4cb408\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock Balance\", \"col\": 3}}, {\"id\": \"953bc99133\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Vehicle Status Report\", \"col\": 3}}, {\"id\": \"4e486c2043\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trip Cost Report\", \"col\": 3}}, {\"id\": \"4905c643a5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rebate Report\", \"col\": 3}}, {\"id\": \"89b90d62a7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Accounts Receivable\", \"col\": 3}}, {\"id\": \"c5ec333ad9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Accounts Payable\", \"col\": 3}}, {\"id\": \"6683862b48\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"General Ledger\", \"col\": 3}}, {\"id\": \"ed-sp0\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"18ceeb2e85\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Sales (Period)\", \"col\": 3}}, {\"id\": \"1e2e191c81\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Receivable (Sales Outstanding)\", \"col\": 3}}, {\"id\": \"00790303cb\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Purchase (Period)\", \"col\": 3}}, {\"id\": \"df44b9af72\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Payable (Purchase Outstanding)\", \"col\": 3}}, {\"id\": \"a23ad28c6b\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Inventory - Yard Qty\", \"col\": 3}}, {\"id\": \"eab38e33ac\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Inventory - On Vehicles Qty\", \"col\": 3}}, {\"id\": \"2531abc11c\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Vehicles\", \"col\": 3}}, {\"id\": \"b8892e3e07\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Trips (Submitted)\", \"col\": 3}}, {\"id\": \"5cfbea4e7c\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Rebate Outstanding\", \"col\": 3}}, {\"id\": \"8d5f1a129e\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Bank & Cash Balance\", \"col\": 3}}, {\"id\": \"ed-sp1\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"58ae84c118\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Vehicle Status\", \"col\": 6}}, {\"id\": \"f0540b3d21\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Sales Trend (Monthly)\", \"col\": 6}}]",
+  "content": "[{\"id\": \"ed-hdr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Executive Dashboard</b></span>\", \"col\": 12}}, {\"id\": \"4ecd257788\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"b8111d073b\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Register\", \"col\": 3}}, {\"id\": \"f4d3d76bed\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Purchase Register\", \"col\": 3}}, {\"id\": \"3d9a4cb408\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Stock Balance\", \"col\": 3}}, {\"id\": \"953bc99133\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Vehicle Status Report\", \"col\": 3}}, {\"id\": \"4e486c2043\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Trip Cost Report\", \"col\": 3}}, {\"id\": \"4905c643a5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rebate Report\", \"col\": 3}}, {\"id\": \"89b90d62a7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Accounts Receivable\", \"col\": 3}}, {\"id\": \"c5ec333ad9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Accounts Payable\", \"col\": 3}}, {\"id\": \"6683862b48\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"General Ledger\", \"col\": 3}}, {\"id\": \"ed-sp0\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"18ceeb2e85\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Sales (Period)\", \"col\": 3}}, {\"id\": \"e6db42e009\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Sales Count (Period)\", \"col\": 3}}, {\"id\": \"1e2e191c81\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Receivable (Sales Outstanding)\", \"col\": 3}}, {\"id\": \"00790303cb\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Purchase (Period)\", \"col\": 3}}, {\"id\": \"cc796cc853\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Purchase Count (Period)\", \"col\": 3}}, {\"id\": \"df44b9af72\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Payable (Purchase Outstanding)\", \"col\": 3}}, {\"id\": \"a23ad28c6b\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Inventory - Yard Qty\", \"col\": 3}}, {\"id\": \"eab38e33ac\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Inventory - On Vehicles Qty\", \"col\": 3}}, {\"id\": \"2531abc11c\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Vehicles\", \"col\": 3}}, {\"id\": \"b8892e3e07\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Trips (Submitted)\", \"col\": 3}}, {\"id\": \"5cfbea4e7c\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Rebate Outstanding\", \"col\": 3}}, {\"id\": \"8d5f1a129e\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Bank & Cash Balance\", \"col\": 3}}, {\"id\": \"ed-sp1\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"58ae84c118\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Vehicle Status\", \"col\": 6}}, {\"id\": \"f0540b3d21\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Sales Trend (Monthly)\", \"col\": 6}}]",
   "custom_blocks": [],
   "docstatus": 0,
   "doctype": "Workspace",
@@ -1555,13 +1555,20 @@
     "type": "Link"
    }
   ],
-  "modified": "2026-12-16 12:01:19.107737",
+  "modified": "2026-12-16 17:54:29.401820",
   "module": "Thameen ERP",
   "name": "Executive Dashboard",
   "number_cards": [
    {
     "label": "Sales (Period)",
     "number_card_name": "Sales (Period)",
+    "parent": "Executive Dashboard",
+    "parentfield": "number_cards",
+    "parenttype": "Workspace"
+   },
+   {
+    "label": "Sales Count (Period)",
+    "number_card_name": "Sales Count (Period)",
     "parent": "Executive Dashboard",
     "parentfield": "number_cards",
     "parenttype": "Workspace"
@@ -1576,6 +1583,13 @@
    {
     "label": "Purchase (Period)",
     "number_card_name": "Purchase (Period)",
+    "parent": "Executive Dashboard",
+    "parentfield": "number_cards",
+    "parenttype": "Workspace"
+   },
+   {
+    "label": "Purchase Count (Period)",
+    "number_card_name": "Purchase Count (Period)",
     "parent": "Executive Dashboard",
     "parentfield": "number_cards",
     "parenttype": "Workspace"

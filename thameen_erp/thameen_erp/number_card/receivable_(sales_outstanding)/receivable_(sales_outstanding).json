@@ -1,5 +1,7 @@
 {
  "aggregate_function_based_on": "outstanding_amount",
+ "background_color": "#FFF3D6",
+ "color": "#8A5B00",
  "creation": "2026-12-16 10:49:47.145070",
  "currency": "INR",
  "docstatus": 0,
@@ -11,7 +13,7 @@
  "is_public": 1,
  "is_standard": 1,
  "label": "Receivable (Sales Outstanding)",
- "modified": "2026-12-16 15:37:33.131757",
+ "modified": "2026-12-16 17:40:58.594393",
  "modified_by": "Administrator",
  "module": "Thameen ERP",
  "name": "Receivable (Sales Outstanding)",

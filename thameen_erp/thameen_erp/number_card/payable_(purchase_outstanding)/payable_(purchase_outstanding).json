@@ -1,5 +1,7 @@
 {
  "aggregate_function_based_on": "outstanding_amount",
+ "background_color": "#FDE2E4",
+ "color": "#9B2C3E",
  "creation": "2026-12-16 10:49:47.189526",
  "currency": "INR",
  "docstatus": 0,
@@ -11,7 +13,7 @@
  "is_public": 1,
  "is_standard": 1,
  "label": "Payable (Purchase Outstanding)",
- "modified": "2026-12-16 15:37:33.147129",
+ "modified": "2026-12-16 17:40:58.538499",
  "modified_by": "Administrator",
  "module": "Thameen ERP",
  "name": "Payable (Purchase Outstanding)",
