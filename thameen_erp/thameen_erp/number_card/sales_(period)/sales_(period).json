@@ -1,6 +1,5 @@
 {
  "aggregate_function_based_on": "base_grand_total",
- "color": "#29CD42",
  "creation": "2026-12-16 10:49:46.990641",
  "currency": "INR",
  "docstatus": 0,
@@ -12,7 +11,7 @@
  "is_public": 1,
  "is_standard": 1,
  "label": "Sales (Period)",
- "modified": "2026-12-16 10:51:41.519729",
+ "modified": "2026-12-16 15:37:33.121016",
  "modified_by": "Administrator",
  "module": "Thameen ERP",
  "name": "Sales (Period)",

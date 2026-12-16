@@ -1,5 +1,4 @@
 {
- "color": "#A4A1FD",
  "creation": "2026-12-16 10:49:47.199340",
  "docstatus": 0,
  "doctype": "Number Card",
@@ -11,7 +10,7 @@
  "is_standard": 1,
  "label": "Inventory - On Vehicles Qty",
  "method": "thameen_erp.thameen_erp.dashboard_cards.card_vehicle_qty",
- "modified": "2026-12-16 10:58:43.532371",
+ "modified": "2026-12-16 15:37:33.111428",
  "modified_by": "Administrator",
  "module": "Thameen ERP",
  "name": "Inventory - On Vehicles Qty",

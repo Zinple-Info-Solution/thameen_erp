@@ -1,5 +1,4 @@
 {
- "color": "#E24C4C",
  "creation": "2026-12-16 10:49:47.235892",
  "currency": "INR",
  "docstatus": 0,
@@ -10,7 +9,7 @@
  "is_public": 1,
  "is_standard": 1,
  "label": "Rebate Outstanding",
- "modified": "2026-12-16 10:51:41.336597",
+ "modified": "2026-12-16 15:37:33.166958",
  "modified_by": "Administrator",
  "module": "Thameen ERP",
  "name": "Rebate Outstanding",
