@@ -1,0 +1,43 @@
+{
+ "based_on": "posting_date",
+ "chart_name": "Sales Trend (Monthly)",
+ "chart_type": "Sum",
+ "creation": "2026-12-16 10:49:47.311269",
+ "currency": "INR",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "document_type": "Sales Invoice",
+ "filters_json": "[[\"Sales Invoice\", \"docstatus\", \"=\", 1]]",
+ "group_by_type": "Count",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "modified": "2026-12-16 10:49:47.311269",
+ "modified_by": "Administrator",
+ "module": "Thameen ERP",
+ "name": "Sales Trend (Monthly)",
+ "number_of_groups": 0,
+ "owner": "Administrator",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Operation Manager"
+  },
+  {
+   "role": "Finance Approver"
+  },
+  {
+   "role": "Executive Viewer"
+  }
+ ],
+ "show_values_over_chart": 0,
+ "time_interval": "Monthly",
+ "timeseries": 1,
+ "timespan": "Last Year",
+ "type": "Bar",
+ "use_report_chart": 0,
+ "value_based_on": "base_grand_total",
+ "y_axis": []
+}

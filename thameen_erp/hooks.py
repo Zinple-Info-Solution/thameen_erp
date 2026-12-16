@@ -249,7 +249,7 @@ fixtures = [
 					"Purchase and Credit Notes",
 					"Sales and Delivery",
 					"Fleet Management",
-					"Executive Reports",
+					"Executive Dashboard",
 				],
 			]
 		],

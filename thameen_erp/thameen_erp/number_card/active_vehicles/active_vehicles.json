@@ -1,0 +1,23 @@
+{
+ "color": "#28A745",
+ "creation": "2026-12-16 10:49:47.202935",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "Vehicle",
+ "filters_json": "[[\"Vehicle\", \"custom_status\", \"in\", [\"Available\", \"Assigned\", \"On Trip\"]]]",
+ "function": "Count",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Active Vehicles",
+ "modified": "2026-12-16 10:51:41.375265",
+ "modified_by": "Administrator",
+ "module": "Thameen ERP",
+ "name": "Active Vehicles",
+ "owner": "Administrator",
+ "report_function": "Sum",
+ "show_full_number": 0,
+ "show_percentage_stats": 0,
+ "stats_time_interval": "Daily",
+ "type": "Document Type"
+}

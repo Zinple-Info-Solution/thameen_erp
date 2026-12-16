@@ -27,6 +27,9 @@
   },
   {
    "role": "Finance Approver"
+  },
+  {
+   "role": "Executive Viewer"
   }
  ],
  "snapshot_report": 0,
