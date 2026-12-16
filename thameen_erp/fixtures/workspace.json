@@ -1183,5 +1183,74 @@
    }
   ],
   "title": "Sales & Delivery"
+ },
+ {
+  "charts": [],
+  "content": "[{\"id\": \"ed-hdr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Executive Reports</b></span>\", \"col\": 12}}, {\"id\": \"ed-sc\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Executive Dashboard\", \"col\": 3}}]",
+  "custom_blocks": [],
+  "docstatus": 0,
+  "doctype": "Workspace",
+  "for_user": null,
+  "hide_custom": 0,
+  "icon": "fal fa-chart-line",
+  "indicator_color": "green",
+  "is_hidden": 0,
+  "label": "Executive Reports",
+  "links": [],
+  "modified": "2026-12-15 12:52:42.524809",
+  "module": "Thameen ERP",
+  "name": "Executive Reports",
+  "number_cards": [],
+  "parent_page": "",
+  "public": 1,
+  "quick_lists": [],
+  "restrict_to_domain": null,
+  "roles": [
+   {
+    "parent": "Executive Reports",
+    "parentfield": "roles",
+    "parenttype": "Workspace",
+    "role": "System Manager"
+   },
+   {
+    "parent": "Executive Reports",
+    "parentfield": "roles",
+    "parenttype": "Workspace",
+    "role": "Operation Manager"
+   },
+   {
+    "parent": "Executive Reports",
+    "parentfield": "roles",
+    "parenttype": "Workspace",
+    "role": "Finance Approver"
+   },
+   {
+    "parent": "Executive Reports",
+    "parentfield": "roles",
+    "parenttype": "Workspace",
+    "role": "Executive Viewer"
+   }
+  ],
+  "sequence_id": 0.0,
+  "shortcuts": [
+   {
+    "color": "Blue",
+    "doc_view": "",
+    "format": null,
+    "icon": null,
+    "kanban_board": null,
+    "label": "Executive Dashboard",
+    "link_to": "executive-dashboard",
+    "parent": "Executive Reports",
+    "parentfield": "shortcuts",
+    "parenttype": "Workspace",
+    "report_ref_doctype": null,
+    "restrict_to_domain": null,
+    "stats_filter": null,
+    "type": "Page",
+    "url": null
+   }
+  ],
+  "title": "Executive Reports"
  }
 ]

@@ -232,6 +232,7 @@ fixtures = [
 					"Sales Approver",
 					"Finance Approver",
 					"Credit Note Officer",
+					"Executive Viewer",
 				],
 			]
 		],
@@ -248,6 +249,7 @@ fixtures = [
 					"Purchase and Credit Notes",
 					"Sales and Delivery",
 					"Fleet Management",
+					"Executive Reports",
 				],
 			]
 		],

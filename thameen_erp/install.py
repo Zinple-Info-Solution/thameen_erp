@@ -99,6 +99,7 @@ CREDIT_NOTE_STATUS = "\n".join(
 def after_install():
 	install_customisations()
 	create_roles()
+	grant_executive_viewer_permissions()
 	create_workflow()
 	rebuild_vehicle_loads()
 
@@ -106,6 +107,7 @@ def after_install():
 def after_migrate():
 	install_customisations()
 	create_roles()
+	grant_executive_viewer_permissions()
 	create_workflow()
 	rebuild_vehicle_loads()
 
@@ -1892,6 +1894,22 @@ ROLES = [
 	"Sales Approver",
 	"Finance Approver",
 	"Credit Note Officer",
+	"Executive Viewer",
+]
+
+# Read-only access for the Executive Dashboard and the reports it drills
+# into. Executive Viewer never gets write/create/delete/submit anywhere —
+# it exists to look, not to touch.
+EXECUTIVE_VIEWER_READ_DOCTYPES = [
+	"Sales Invoice",
+	"Purchase Invoice",
+	"Delivery Trip",
+	"Vehicle",
+	"Vehicle Document",
+	"Driver",
+	"Supplier Credit Note",
+	"Customer Credit Note",
+	"GL Entry",
 ]
 
 
@@ -1901,6 +1919,16 @@ def create_roles():
 			frappe.get_doc(
 				{"doctype": "Role", "role_name": role, "desk_access": 1}
 			).insert(ignore_permissions=True)
+
+
+def grant_executive_viewer_permissions():
+	from frappe.permissions import add_permission
+
+	for doctype in EXECUTIVE_VIEWER_READ_DOCTYPES:
+		if not frappe.db.exists(
+			"Custom DocPerm", {"parent": doctype, "role": "Executive Viewer", "permlevel": 0}
+		):
+			add_permission(doctype, "Executive Viewer", permlevel=0, ptype="read")
 
 
 # ---------------------------------------------------------------------------

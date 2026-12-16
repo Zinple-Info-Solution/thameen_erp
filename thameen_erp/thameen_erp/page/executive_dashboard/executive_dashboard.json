@@ -1,0 +1,23 @@
+{
+ "content": null,
+ "creation": "2026-12-15 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-12-15 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Thameen ERP",
+ "name": "executive-dashboard",
+ "owner": "Administrator",
+ "page_name": "executive-dashboard",
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "Operation Manager"},
+  {"role": "Finance Approver"},
+  {"role": "Executive Viewer"}
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "title": "Executive Dashboard"
+}

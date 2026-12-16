@@ -1,0 +1,49 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"ed-hdr\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Executive Reports</b></span>\", \"col\": 12}}, {\"id\": \"ed-sc\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Executive Dashboard\", \"col\": 3}}]",
+ "creation": "2026-12-15 12:52:42.524809",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "fal fa-chart-line",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Executive Reports",
+ "links": [],
+ "modified": "2026-12-15 12:52:42.524809",
+ "modified_by": "Administrator",
+ "module": "Thameen ERP",
+ "name": "Executive Reports",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Operation Manager"
+  },
+  {
+   "role": "Finance Approver"
+  },
+  {
+   "role": "Executive Viewer"
+  }
+ ],
+ "sequence_id": 0.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Executive Dashboard",
+   "link_to": "executive-dashboard",
+   "type": "Page"
+  }
+ ],
+ "title": "Executive Reports"
+}
