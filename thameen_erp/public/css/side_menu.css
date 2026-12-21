@@ -1,19 +1,15 @@
 /* Widens nextora_theme's icon-rail sidebar (Theme Settings > Show Icon
    Label) so a full Arabic module name fits next to its icon instead of
-   being ellipsis-truncated at the theme's default 80px rail width. Scoped
-   to the ".menu-icons-with-label" state the theme itself already toggles,
-   so it has no effect if that setting is ever turned off. Both "left" and
-   "right" are set because the theme's RTL build repositions the rail with
-   "right" while the LTR build uses "left". */
-.side-menu .side-menu-icons.menu-icons-with-label {
-	width: 150px !important;
-}
-.side-menu .side-menu-icons.menu-icons-with-label ~ .side-menu-items {
-	left: 150px !important;
-	right: 150px !important;
-}
-.side-menu .side-menu-icons.menu-icons-with-label > ul > li > a > span {
-	max-width: 118px;
-	white-space: normal;
-	line-height: 1.2;
+   being truncated at the theme's default 80px rail width. Scoped to the
+   ".menu-icons-with-label" state the theme itself toggles, so it has no
+   effect if that setting is ever turned off.
+
+   nextora_theme derives the panel offset, the menu width and the page
+   content margin (LTR and RTL, open and collapsed) from --nx-rail-w, so
+   setting that one variable is enough. Do not set widths or left/right
+   offsets on the rail or panel directly: the menu container clips its
+   overflow, and a wider rail without a wider container cuts the panel
+   (search box and Shortcuts tab) short. */
+body:has(.side-menu-icons.menu-icons-with-label) {
+	--nx-rail-w: 150px;
 }

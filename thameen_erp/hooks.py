@@ -37,6 +37,7 @@ jinja = {
 		"thameen_erp.utils.print_qr.get_customer_credit_note_qr",
 		"thameen_erp.utils.print_qr.get_credit_note_zatca_qr",
 		"thameen_erp.utils.print_qr.get_customer_credit_note_print_qr",
+		"thameen_erp.utils.print_tax_breakup.get_item_wise_vat_breakup",
 	]
 }
 
@@ -56,7 +57,7 @@ app_include_js = [
 # setting is on, so an Arabic module name isn't ellipsis-truncated -- see
 # the file itself.
 app_include_css = [
-	"/assets/thameen_erp/css/side_menu.css",
+	"/assets/thameen_erp/css/side_menu.css?v=2",
 ]
 
 # ---------------------------------------------------------------------------

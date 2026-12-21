@@ -1,4 +1,5 @@
-"""Scheduled jobs: expiry alerts, service reminders, credit-note ageing.
+"""Scheduled jobs: expiry alerts, service reminders, credit-note ageing,
+vehicle status reconciliation.
 
 Notification model: one digest per job per user, listing every due row,
 instead of one Notification Log per document.
@@ -259,4 +260,55 @@ def flag_overdue_credit_notes():
 		],
 		rows,
 	)
+	frappe.db.commit()
+
+
+# ---------------------------------------------------------------------------
+# Vehicle status reconciliation
+# ---------------------------------------------------------------------------
+
+
+def sync_vehicle_status():
+	"""Catch vehicles stuck "On Trip" whose trips have all finished.
+
+	`Delivery Trip.on_submit` sets a vehicle to "On Trip"; `on_cancel` and
+	`close_trip` set it back. A trip left at Delivered without ever being
+	explicitly closed never runs that second half, so the truck shows
+	"On Trip" forever — invisible to dispatch for no real reason. Runs
+	hourly as a safety net, the same reasoning as `rebuild_all_vehicle_loads`
+	for the load figures.
+	"""
+	from thameen_erp.overrides.vehicle_load import BOOKED_TRIP_STATES
+
+	stuck = frappe.get_all(
+		"Vehicle",
+		filters={"custom_status": "On Trip"},
+		fields=["name", "custom_assigned_driver"],
+	)
+	if not stuck:
+		return
+
+	still_out = set(
+		frappe.get_all(
+			"Delivery Trip",
+			filters={
+				"vehicle": ("in", [v.name for v in stuck]),
+				"docstatus": 1,
+				"status": ("in", BOOKED_TRIP_STATES),
+			},
+			pluck="vehicle",
+		)
+	)
+
+	for vehicle in stuck:
+		if vehicle.name in still_out:
+			continue
+		frappe.db.set_value(
+			"Vehicle",
+			vehicle.name,
+			"custom_status",
+			"Assigned" if vehicle.custom_assigned_driver else "Available",
+			update_modified=False,
+		)
+
 	frappe.db.commit()
